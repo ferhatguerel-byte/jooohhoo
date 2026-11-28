@@ -40,8 +40,8 @@ export default async function BranchenbuchPage() {
     <div className="min-h-screen bg-white">
       <HomeHeader loggedIn={!!user} />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="text-accent font-extrabold text-xs uppercase tracking-widest mb-3">Branchenbuch</div>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-3">
+        <div className="text-orange font-bold text-xs uppercase tracking-widest mb-3">Branchenbuch</div>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-3">
           Geprüfte Handwerksbetriebe finden
         </h1>
         <p className="text-slate-500 max-w-2xl mb-10">
@@ -91,7 +91,7 @@ export default async function BranchenbuchPage() {
               <div className="flex items-start justify-between gap-2 mb-2">
                 {/* Phase 4.5 QA: break-words verhindert horizontales Overflow bei sehr langen,
                     unzerbrochenen Firmennamen (CSS-Grid erzwingt sonst die Intrinsic-Breite). */}
-                <h2 className="font-bold text-[#17202a] break-words min-w-0">{c.company_name}</h2>
+                <h2 className="font-bold text-navy break-words min-w-0">{c.company_name}</h2>
                 {c.verification_status === 'verified' && (
                   <BadgeCheck size={18} className="text-blue-600 shrink-0" />
                 )}
@@ -102,7 +102,7 @@ export default async function BranchenbuchPage() {
               <p className="text-xs text-slate-400 mb-2">{(c.gewerke || []).join(' · ')}</p>
               {c.review_count > 0 && (
                 <div className="flex items-center gap-1 text-sm text-slate-600">
-                  <Star size={14} className="fill-accent text-accent" />
+                  <Star size={14} className="fill-orange text-orange" />
                   {c.avg_rating} ({c.review_count})
                 </div>
               )}

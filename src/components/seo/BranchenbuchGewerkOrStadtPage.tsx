@@ -162,8 +162,8 @@ export default async function BranchenbuchGewerkOrStadtPage({ gewerk, city }: Pr
         <nav className="text-xs text-slate-400 mb-4">
           <Link href="/branchenbuch" className="hover:text-slate-600">Branchenbuch</Link> · {heading}
         </nav>
-        <div className="text-accent font-extrabold text-xs uppercase tracking-widest mb-3">Branchenbuch</div>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-3">{heading}</h1>
+        <div className="text-orange font-bold text-xs uppercase tracking-widest mb-3">Branchenbuch</div>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-3">{heading}</h1>
         <p className="text-slate-500 max-w-2xl mb-10">
           Alle hier gelisteten Betriebe sind aktive BAUVERSUS-Mitglieder. Kontaktieren Sie sie direkt über die
           Plattform, indem Sie einen Auftrag einstellen.
@@ -177,10 +177,10 @@ export default async function BranchenbuchGewerkOrStadtPage({ gewerk, city }: Pr
             <Link
               key={c.id}
               href={`/firma/${c.company_slug}`}
-              className="border border-slate-200 rounded-2xl p-5 hover:border-brand/40 hover:shadow-md transition"
+              className="border border-line rounded-xl p-5 hover:border-navy/40 hover:shadow-md transition"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <h2 className="font-bold text-[#17202a]">{c.company_name}</h2>
+                <h2 className="font-bold text-navy">{c.company_name}</h2>
                 {c.verification_status === 'verified' && <BadgeCheck size={18} className="text-blue-600 shrink-0" />}
               </div>
               <p className="text-sm text-slate-500 flex items-center gap-1 mb-2">
@@ -189,7 +189,7 @@ export default async function BranchenbuchGewerkOrStadtPage({ gewerk, city }: Pr
               <p className="text-xs text-slate-400 mb-2">{(c.gewerke || []).join(' · ')}</p>
               {c.review_count > 0 && (
                 <div className="flex items-center gap-1 text-sm text-slate-600">
-                  <Star size={14} className="fill-accent text-accent" />
+                  <Star size={14} className="fill-orange text-orange" />
                   {c.avg_rating} ({c.review_count})
                 </div>
               )}

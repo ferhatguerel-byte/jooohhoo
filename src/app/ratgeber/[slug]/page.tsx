@@ -59,7 +59,7 @@ export default async function RatgeberArtikelPage({ params }: { params: Promise<
         <Link href="/ratgeber" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand mb-6">
           <ArrowLeft size={14} /> Zurück zum Ratgeber
         </Link>
-        <h1 className="text-3xl font-black tracking-tight text-[#17202a] mb-2">{article.title}</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight text-navy mb-2">{article.title}</h1>
         <p className="text-xs text-slate-400 mb-6">
           Aktualisiert am {new Date(article.updatedAt).toLocaleDateString('de-DE')}
         </p>
@@ -69,7 +69,7 @@ export default async function RatgeberArtikelPage({ params }: { params: Promise<
           <p className="text-slate-700 font-semibold mb-3">Bereit für Ihr Projekt?</p>
           <Link
             href="/registrieren?rolle=auftraggeber"
-            className="bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg inline-block"
+            className="bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg inline-block"
           >
             Jetzt kostenlos Auftrag erstellen →
           </Link>

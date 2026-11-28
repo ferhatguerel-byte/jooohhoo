@@ -115,7 +115,7 @@ export async function GewerkStadtLandingPage({ data }: { data: GewerkStadtLandin
           <Link href={`${basePath}/${gewerk.slug}`} className="hover:text-slate-600">{gewerk.name}</Link> · {city.name}
         </nav>
 
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-4">{heading}</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-4">{heading}</h1>
         <p className="text-slate-600 max-w-2xl mb-8 leading-relaxed">
           {gewerk.longDescription} Auf BAUVERSUS erstellen Sie einen strukturierten Auftrag für {city.name} und
           {' '}erhalten vergleichbare Angebote von aktiven Fachbetrieben – ohne Vermittlungsgebühr für Auftraggeber.
@@ -124,13 +124,13 @@ export async function GewerkStadtLandingPage({ data }: { data: GewerkStadtLandin
         <TrackedCtaLink
           href={ctaHref}
           source={`${pageType}_landing`}
-          className="inline-block bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg mb-12"
+          className="inline-block bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg mb-12"
         >
           {ctaLabel} →
         </TrackedCtaLink>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold text-[#17202a] mb-4">
+          <h2 className="text-xl font-bold text-navy mb-4">
             {providers.length > 0 ? `Aktive ${gewerk.name}-Betriebe in ${city.name}` : `Noch keine gelisteten ${gewerk.name}-Betriebe in ${city.name}`}
           </h2>
           {providers.length === 0 ? (
@@ -145,10 +145,10 @@ export async function GewerkStadtLandingPage({ data }: { data: GewerkStadtLandin
                 <Link
                   key={p.id}
                   href={`/firma/${p.companySlug}`}
-                  className="border border-slate-200 rounded-xl p-4 hover:border-brand/40 hover:shadow-sm transition"
+                  className="border border-line rounded-xl p-4 hover:border-navy/40 hover:shadow-sm transition"
                 >
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <h3 className="font-bold text-[#17202a] text-sm">{p.companyName}</h3>
+                    <h3 className="font-bold text-navy text-sm">{p.companyName}</h3>
                     {p.verificationStatus === 'verified' && <BadgeCheck size={16} className="text-blue-600 shrink-0" />}
                   </div>
                   <p className="text-xs text-slate-500 flex items-center gap-1 mb-1">
@@ -156,7 +156,7 @@ export async function GewerkStadtLandingPage({ data }: { data: GewerkStadtLandin
                   </p>
                   {p.reviewCount > 0 && (
                     <div className="flex items-center gap-1 text-xs text-slate-600">
-                      <Star size={12} className="fill-accent text-accent" /> {p.avgRating} ({p.reviewCount})
+                      <Star size={12} className="fill-orange text-orange" /> {p.avgRating} ({p.reviewCount})
                     </div>
                   )}
                 </Link>
@@ -165,8 +165,8 @@ export async function GewerkStadtLandingPage({ data }: { data: GewerkStadtLandin
           )}
         </section>
 
-        <section className="mb-12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
-          <h2 className="text-lg font-bold text-[#17202a] mb-2">Kosten für {gewerk.name} in {city.name}</h2>
+        <section className="mb-12 bg-surface border border-line rounded-xl p-6">
+          <h2 className="text-lg font-bold text-navy mb-2">Kosten für {gewerk.name} in {city.name}</h2>
           <p className="text-sm text-slate-500">
             Eine verlässliche Kostenschätzung hängt stark vom konkreten Projektumfang ab. Erstellen Sie einen Auftrag
             mit Beschreibung und erhalten Sie vergleichbare Angebote von Fachbetrieben – unverbindlich und kostenlos.

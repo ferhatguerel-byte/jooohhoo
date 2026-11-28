@@ -36,10 +36,10 @@ export default async function NachunternehmerGewerkPage({ params }: { params: Pr
         <nav className="text-xs text-slate-400 mb-4">
           <Link href="/nachunternehmer" className="hover:text-slate-600">Nachunternehmer</Link> · {gewerk.name}
         </nav>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-4">{gewerk.name}-Nachunternehmer</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-4">{gewerk.name}-Nachunternehmer</h1>
         <p className="text-slate-600 max-w-2xl mb-10 leading-relaxed">{gewerk.longDescription}</p>
 
-        <h2 className="text-lg font-bold text-[#17202a] mb-4">In welcher Stadt suchen Sie?</h2>
+        <h2 className="text-lg font-bold text-navy mb-4">In welcher Stadt suchen Sie?</h2>
         <div className="flex flex-wrap gap-2 mb-10">
           {cities.map((c) => (
             <Link
@@ -52,7 +52,7 @@ export default async function NachunternehmerGewerkPage({ params }: { params: Pr
           ))}
         </div>
 
-        <Link href="/registrieren?rolle=auftraggeber" className="inline-block bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg">
+        <Link href="/registrieren?rolle=auftraggeber" className="inline-block bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg">
           Jetzt Ausschreibung erstellen →
         </Link>
       </div>

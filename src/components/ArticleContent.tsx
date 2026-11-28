@@ -7,14 +7,14 @@ export default function ArticleContent({ content }: { content: string }) {
         const trimmed = block.trim()
         if (trimmed.startsWith('### ')) {
           return (
-            <h3 key={i} className="text-lg font-bold text-[#17202a] mt-6">
+            <h3 key={i} className="text-lg font-bold text-navy mt-6">
               {trimmed.slice(4)}
             </h3>
           )
         }
         if (trimmed.startsWith('## ')) {
           return (
-            <h2 key={i} className="text-xl font-black text-[#17202a] mt-8">
+            <h2 key={i} className="text-xl font-extrabold text-navy mt-8">
               {trimmed.slice(3)}
             </h2>
           )

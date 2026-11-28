@@ -37,7 +37,7 @@ export default async function BaukostenLeistungPage({ params }: { params: Promis
         <nav className="text-xs text-slate-400 mb-4">
           <Link href="/baukosten" className="hover:text-slate-600">Baukosten</Link> · {leistung.name}
         </nav>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-4">{leistung.name}: Kosten</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-4">{leistung.name}: Kosten</h1>
 
         {leistung.hasCostData ? (
           <p className="text-slate-600 mb-8">Kostendaten folgen hier, sobald validiert.</p>
@@ -55,7 +55,7 @@ export default async function BaukostenLeistungPage({ params }: { params: Promis
         <p className="text-slate-600 mb-8 leading-relaxed">{leistung.longDescription}</p>
 
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-          <Link href="/registrieren?rolle=auftraggeber" className="bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg inline-block">
+          <Link href="/registrieren?rolle=auftraggeber" className="bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg inline-block">
             Jetzt kostenlos Auftrag erstellen →
           </Link>
         </div>

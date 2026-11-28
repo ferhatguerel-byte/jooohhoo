@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { HardHat, ArrowRight } from 'lucide-react'
 import { GEWERK_GROUPS } from '@/lib/gewerke'
-import SiteFooter from '@/components/layout/SiteFooter'
+import AuthFooter from '@/components/layout/AuthFooter'
 
 type Role = 'auftraggeber' | 'subunternehmer'
 
@@ -200,7 +200,7 @@ function RegisterForm() {
         </div>
       </div>
     </div>
-    <SiteFooter />
+    <AuthFooter />
     </div>
   )
 }

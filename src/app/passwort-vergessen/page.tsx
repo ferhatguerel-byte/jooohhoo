@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { HardHat, ArrowRight } from 'lucide-react'
-import SiteFooter from '@/components/layout/SiteFooter'
+import AuthFooter from '@/components/layout/AuthFooter'
 
 export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false)
@@ -83,7 +83,7 @@ export default function ForgotPasswordPage() {
         </div>
       </div>
     </div>
-    <SiteFooter />
+    <AuthFooter />
     </div>
   )
 }

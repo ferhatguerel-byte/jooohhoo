@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { HardHat, ArrowRight } from 'lucide-react'
-import SiteFooter from '@/components/layout/SiteFooter'
+import AuthFooter from '@/components/layout/AuthFooter'
 
 function ResetPasswordForm() {
   const router = useRouter()
@@ -97,7 +97,7 @@ export default function ResetPasswordPage() {
         </div>
       </div>
     </div>
-    <SiteFooter />
+    <AuthFooter />
     </div>
   )
 }

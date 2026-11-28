@@ -23,7 +23,7 @@ export default async function HandwerkerIndexPage() {
     <div className="min-h-screen bg-white">
       <HomeHeader loggedIn={!!user} />
       <div className="max-w-4xl mx-auto px-6 py-16">
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-4">Handwerker finden</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-4">Handwerker finden</h1>
         <p className="text-slate-600 max-w-2xl mb-10">
           Wählen Sie ein Gewerk, um passende Fachbetriebe zu finden – oder erstellen Sie direkt einen Auftrag und
           lassen Sie sich von aktiven Betrieben kontaktieren.
@@ -35,7 +35,7 @@ export default async function HandwerkerIndexPage() {
               href={`/handwerker/${g.slug}`}
               className="border border-slate-200 rounded-xl p-5 hover:border-brand/40 hover:shadow-sm transition"
             >
-              <h2 className="font-bold text-[#17202a] mb-1">{g.name}</h2>
+              <h2 className="font-bold text-navy mb-1">{g.name}</h2>
               <p className="text-sm text-slate-500">{g.shortDescription}</p>
             </Link>
           ))}

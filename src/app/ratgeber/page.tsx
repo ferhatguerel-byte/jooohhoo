@@ -22,8 +22,8 @@ export default async function RatgeberPage() {
     <div className="min-h-screen bg-white">
       <HomeHeader loggedIn={!!user} />
       <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="text-accent font-extrabold text-xs uppercase tracking-widest mb-3">Ratgeber</div>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-3">
+        <div className="text-orange font-bold text-xs uppercase tracking-widest mb-3">Ratgeber</div>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-3">
           Tipps rund um Handwerk und Renovierung
         </h1>
         <p className="text-slate-500 max-w-2xl mb-12">
@@ -38,7 +38,7 @@ export default async function RatgeberPage() {
               href={`/ratgeber/${a.slug}`}
               className="block border border-slate-200 rounded-2xl p-6 hover:border-brand/40 hover:shadow-md transition"
             >
-              <h2 className="text-xl font-bold text-[#17202a] mb-2">{a.title}</h2>
+              <h2 className="text-xl font-bold text-navy mb-2">{a.title}</h2>
               <p className="text-slate-500">{a.excerpt}</p>
             </Link>
           ))}

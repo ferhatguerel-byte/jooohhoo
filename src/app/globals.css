@@ -11,11 +11,26 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* BAUVERSUS Markenfarben */
+  /* BAUVERSUS Markenfarben (bestehend) – unverändert, da projektweit auch im Dashboard,
+     Login/Registrierung und Abo-Bereich verwendet (Phase UI-REDESIGN 1.0 lässt diese Bereiche
+     unangetastet). */
   --color-brand: #17202a;
   --color-brand-hover: #232f3b;
   --color-accent: #f47b20;
   --color-accent-hover: #e06c14;
+
+  /* Phase UI-REDESIGN 1.0 – eigenständiges Farbsystem AUSSCHLIESSLICH für die öffentlichen
+     Marketing-/SEO-Seiten (Startseite, Header, Footer, Branchenbuch, Handwerker/Nachunternehmer-
+     Landingpages, Firmenprofil, Baukosten, Leistungen, Ratgeber, Rechtstexte). Bewusst neue,
+     eigene Token-Namen statt --color-brand/--color-accent zu überschreiben: so bleiben Dashboard,
+     Admin, Login/Registrierung und Abo/Zahlungsbereich, die dieselben alten Tokens verwenden,
+     unverändert (siehe Freigabe Punkt 5).  */
+  --color-navy: #142B46;
+  --color-navy-hover: #1b3a5e;
+  --color-orange: #F28C28;
+  --color-orange-hover: #d9791c;
+  --color-surface: #F3F5F7;
+  --color-line: #E2E8F0;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -36,10 +36,10 @@ export default async function HandwerkerGewerkPage({ params }: { params: Promise
         <nav className="text-xs text-slate-400 mb-4">
           <Link href="/handwerker" className="hover:text-slate-600">Handwerker</Link> · {gewerk.name}
         </nav>
-        <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#17202a] mb-4">{gewerk.name}</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy mb-4">{gewerk.name}</h1>
         <p className="text-slate-600 max-w-2xl mb-10 leading-relaxed">{gewerk.longDescription}</p>
 
-        <h2 className="text-lg font-bold text-[#17202a] mb-4">{gewerk.name} in Ihrer Stadt</h2>
+        <h2 className="text-lg font-bold text-navy mb-4">{gewerk.name} in Ihrer Stadt</h2>
         <div className="flex flex-wrap gap-2 mb-10">
           {cities.map((c) => (
             <Link
@@ -52,7 +52,7 @@ export default async function HandwerkerGewerkPage({ params }: { params: Promise
           ))}
         </div>
 
-        <Link href="/registrieren?rolle=auftraggeber" className="inline-block bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg">
+        <Link href="/registrieren?rolle=auftraggeber" className="inline-block bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg">
           Jetzt kostenlos Auftrag erstellen →
         </Link>
       </div>

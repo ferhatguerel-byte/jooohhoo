@@ -105,7 +105,7 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
         </Link>
 
         <div className="flex items-start justify-between gap-4 flex-wrap mb-2">
-          <h1 className="text-3xl font-black text-[#17202a]">{company.company_name}</h1>
+          <h1 className="text-3xl font-extrabold text-navy">{company.company_name}</h1>
           {company.verification_status === 'verified' && (
             <span className="text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full flex items-center gap-1.5">
               <BadgeCheck size={16} /> Verifizierter Betrieb
@@ -121,7 +121,7 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
         <div className="flex flex-wrap gap-4 mb-8">
           {reviewCount > 0 && (
             <div className="flex items-center gap-1.5 bg-orange-50 border border-orange-200 rounded-lg px-4 py-2">
-              <Star size={16} className="fill-accent text-accent" />
+              <Star size={16} className="fill-orange text-orange" />
               <span className="font-bold text-slate-900">{avgRating}</span>
               <span className="text-sm text-slate-500">({reviewCount} Bewertung{reviewCount === 1 ? '' : 'en'})</span>
             </div>
@@ -143,13 +143,13 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
 
         {recentReviewsResult.rows.length > 0 && (
           <div className="mb-8">
-            <h2 className="font-bold text-[#17202a] mb-3">Kundenbewertungen</h2>
+            <h2 className="font-bold text-navy mb-3">Kundenbewertungen</h2>
             <div className="space-y-3">
               {recentReviewsResult.rows.map((r, i) => (
-                <div key={i} className="border border-slate-200 rounded-lg p-4">
+                <div key={i} className="border border-line rounded-lg p-4">
                   <div className="flex items-center gap-1 mb-1">
                     {Array.from({ length: 5 }).map((_, starI) => (
-                      <Star key={starI} size={14} className={starI < r.rating ? 'fill-accent text-accent' : 'text-slate-200'} />
+                      <Star key={starI} size={14} className={starI < r.rating ? 'fill-orange text-orange' : 'text-slate-200'} />
                     ))}
                   </div>
                   <p className="text-sm text-slate-600">{r.comment}</p>
@@ -159,7 +159,7 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
           </div>
         )}
 
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
+        <div className="bg-surface border border-line rounded-xl p-6 text-center">
           <p className="text-slate-700 font-semibold mb-3">
             Haben Sie ein Projekt für {company.company_name}?
           </p>
@@ -168,7 +168,7 @@ export default async function CompanyProfilePage({ params }: { params: Promise<{
             source="firma_profil"
             event={ANALYTICS_EVENTS.PROVIDER_CONTACT}
             extraPayload={{ companySlug: company.company_slug }}
-            className="bg-accent hover:bg-accent-hover text-white font-bold py-3 px-6 rounded-lg inline-block"
+            className="bg-orange hover:bg-orange-hover text-white font-semibold py-3 px-6 rounded-lg inline-block"
           >
             Jetzt kostenlos Auftrag erstellen →
           </TrackedCtaLink>
