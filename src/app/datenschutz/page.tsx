@@ -56,6 +56,19 @@ export default function DatenschutzPage() {
           unverbindliche Kostenschätzung erstellt werden. Dabei wird der eingegebene Projekttext an
           Anthropic übermittelt und verarbeitet. Weitere Informationen: anthropic.com/legal/privacy.
         </p>
+        <p className="mt-3">
+          Diese Verarbeitung kann bereits vor der Registrierung erfolgen: Über einen Chat-Assistenten
+          auf der Startseite können Interessenten ihr Vorhaben beschreiben, bevor ein Nutzerkonto
+          besteht. Die dabei eingegebenen Chat-Nachrichten werden ebenfalls an Anthropic übermittelt
+          und verarbeitet (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einer unkomplizierten
+          Auftragserstellung). Wird der Chat erfolgreich abgeschlossen, wird der zwischengespeicherte
+          Gesprächsverlauf unmittelbar danach gelöscht. Ein nicht abgeschlossener Chat verliert
+          spätestens nach zwei Stunden jeden weiteren Zugriff auf diese Daten – die endgültige
+          Löschung einer solchen nicht abgeschlossenen Sitzung erfolgt durch einen regelmäßig
+          laufenden Bereinigungsprozess und kann je nach dessen Ausführungsintervall etwas später
+          erfolgen. Es findet keine darüber hinausgehende, dauerhafte Speicherung anonymer
+          Chat-Verläufe statt.
+        </p>
       </section>
 
       <section className="mb-8">

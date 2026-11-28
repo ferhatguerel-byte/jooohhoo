@@ -16,6 +16,7 @@ import TrackedCtaLink from '@/components/seo/TrackedCtaLink'
 import SiteFooter from '@/components/layout/SiteFooter'
 import HomeHeader from './HomeHeader'
 import HeroSearch from './HeroSearch'
+import ProjectChatAssistant from '@/components/ProjectChatAssistant'
 
 const STEPS = [
   {
@@ -93,6 +94,10 @@ export default async function HomePage() {
             </p>
 
             <HeroSearch gewerke={gewerke.map((g) => ({ slug: g.slug, name: g.name }))} />
+
+            <div className="mt-4">
+              <ProjectChatAssistant />
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mt-6">
               <Link

@@ -1,4 +1,4 @@
-# Match-E-Mail-Retry: externer HTTP-Cron statt Vercel Cron
+# Interne Cron-Endpunkte: externer HTTP-Cron statt Vercel Cron
 
 **Hintergrund:** Vercel Hobby erlaubt pro Cron-Eintrag maximal einen Aufruf pro Tag. Der
 Retry-Endpoint war ursprünglich mit `*/5 * * * *` (alle 5 Minuten) in `vercel.json` als
@@ -66,3 +66,42 @@ dessen sicheren Secret-Speicher, nicht in Code oder Konfigurationsdateien.
   Versandversuche und das Batch-Limit pro Lauf (`src/lib/matching/email-retry-config.ts`,
   `src/app/api/internal/match-email-retry/route.ts`) sind unverändert.
 - Stripe, Matching-Logik und Datenbankschema sind von dieser Änderung nicht berührt.
+
+## Dritter Endpunkt (Phase KI-Auftragsassistent 1.2): Chat-Sitzungs-Cleanup
+
+```
+GET https://<PRODUCTION_DOMAIN>/api/internal/project-chat-cleanup
+Authorization: Bearer <CRON_SECRET>
+```
+
+Löscht abgelaufene Zeilen aus `project_chat_sessions` (anonyme KI-Chat-Sitzungen, siehe
+`src/lib/project-chat/session-store.ts`). Identisches Authentifizierungs-/Rate-Limit-Muster wie
+oben, derselbe `CRON_SECRET`.
+
+**Ehrliche Einordnung der Löschfrist:** Aus genau demselben Grund wie oben (Vercel-Hobby-
+Beschränkung) kann dieses Projekt **keine** Vercel-Cron-Konfiguration mit minütlicher oder auch
+nur 5-minütiger Frequenz versprechen, ohne den tatsächlichen Vercel-Plan dieses Deployments zu
+kennen. Dieser Endpunkt wurde bewusst identisch zu den beiden bestehenden aufgebaut, damit er
+vom selben externen Scheduler mit aufgerufen werden kann - empfohlen alle 5 Minuten, parallel zum
+bestehenden Match-E-Mail-Retry-Aufruf. **Ohne einen konfigurierten externen Scheduler (oder einen
+Vercel-Cron-Eintrag auf einem Plan, der das erlaubt) läuft dieser Endpunkt nicht automatisch** -
+abgelaufene Chat-Sitzungen werden in diesem Fall nur durch das beiläufige, traffic-abhängige
+5%-Zufalls-Cleanup in `cleanupExpiredChatSessionsBestEffort()` irgendwann gelöscht, nicht
+innerhalb einer festen Frist. Die Datenschutzerklärung formuliert das entsprechend zurückhaltend
+(siehe `src/app/datenschutz/page.tsx`) und behauptet keine Löschgarantie, die technisch nicht
+eingehalten werden kann.
+
+```yaml
+name: project-chat-cleanup-cron
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call cleanup endpoint
+        run: |
+          curl -sS -f -X GET "https://<PRODUCTION_DOMAIN>/api/internal/project-chat-cleanup" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+```

@@ -60,10 +60,12 @@ export async function generateLeistungsverzeichnis(description: string): Promise
   }
 
   if (!res.ok) {
-    const errText = await res.text()
-    console.error('Anthropic API Fehler:', res.status, errText)
-    // Phase 4.4 (Teil D): unerwarteter Fehler eines externen Providers -> Error-Tracking. Nur der
-    // HTTP-Status als strukturiertes Feld, nicht der volle Anthropic-Antworttext (Teil E).
+    // Phase 4.4 (Teil D) / Phase KI-Auftragsassistent 1.2 (Sicherheitskorrektur): unerwarteter
+    // Fehler eines externen Providers -> Error-Tracking. Nur der HTTP-Status als strukturiertes
+    // Feld, NIE der volle Anthropic-Antworttext (Teil E) - der könnte in seltenen Fällen einen
+    // Ausschnitt der übermittelten Nutzereingabe zitieren (z.B. bei bestimmten
+    // Validierungsfehlern). Der vorherige console.error() gab diesen Antworttext noch direkt aus
+    // und widersprach damit bereits diesem eigenen Kommentar - entfernt.
     logEvent('anthropic_api_failed', 'error', { operation: 'generate_lv', errorCode: String(res.status) })
     throw new Error('Leistungsverzeichnis konnte nicht generiert werden. Bitte später erneut versuchen.')
   }

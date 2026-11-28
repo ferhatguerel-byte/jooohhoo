@@ -56,4 +56,25 @@ describe('generateLeistungsverzeichnis', () => {
       'Leistungsverzeichnis konnte nicht generiert werden'
     )
   })
+
+  // Phase KI-Auftragsassistent 1.2 (Sicherheitskorrektur, Abschnitt C/E.8): die frühere
+  // `console.error('Anthropic API Fehler:', res.status, errText)` wurde entfernt, weil der
+  // Anthropic-Antworttext in seltenen Fällen (z.B. bestimmte Validierungsfehler) einen Ausschnitt
+  // der übermittelten, potenziell personenbezogenen Nutzereingabe zitieren könnte. Dieser Test
+  // stellt sicher, dass der Antworttext einer Fehlerantwort an KEINER Stelle mehr gelesen oder
+  // protokolliert wird - nur der nackte HTTP-Status.
+  it('E.8: liest/loggt bei einer Fehlerantwort NIEMALS den Anthropic-Antworttext (nur den HTTP-Status)', async () => {
+    const textMock = vi.fn().mockResolvedValue('enthält evtl. einen Ausschnitt der Nutzereingabe: "Mein Name ist Max Mustermann"')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 429, text: textMock }))
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    await expect(generateLeistungsverzeichnis('Beschreibung meines Projekts')).rejects.toThrow(
+      'Leistungsverzeichnis konnte nicht generiert werden'
+    )
+
+    expect(textMock).not.toHaveBeenCalled()
+    for (const call of errorSpy.mock.calls) {
+      expect(JSON.stringify(call)).not.toContain('Max Mustermann')
+    }
+  })
 })

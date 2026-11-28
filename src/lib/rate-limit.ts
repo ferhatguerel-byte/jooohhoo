@@ -9,6 +9,31 @@ export class RateLimitError extends Error {
   }
 }
 
+/**
+ * Phase KI-Auftragsassistent 1.2 (Sicherheitsprüfung, Abschnitt D) – Dokumentation, KEINE
+ * Verhaltensänderung: Diese Funktion vertraut darauf, dass die vorgelagerte Infrastruktur
+ * (Vercel) den `x-forwarded-for`-Header beim Eingang auf die tatsächliche Client-IP setzt bzw.
+ * einen vom Client mitgesendeten Wert überschreibt. Das entspricht der üblichen Funktionsweise
+ * von Vercels Edge-Netzwerk, konnte im Rahmen dieser Prüfung aber NICHT gegen die aktuelle
+ * Vercel-Dokumentation oder die tatsächliche Projektkonfiguration verifiziert werden (keine
+ * Live-Prüfung durchgeführt) - diese Unsicherheit wird hier bewusst offen dokumentiert, statt sie
+ * stillschweigend als gegeben vorauszusetzen.
+ *
+ * Auswirkung, falls die Annahme falsch wäre: ein Angreifer könnte durch einen selbst gesetzten
+ * `X-Forwarded-For`-Header unterschiedliche "IPs" vortäuschen und so IP-basierte Limits (Login,
+ * Registrierung, Upload, den anonymen KI-Chat) umgehen. Das beträfe diese Funktion überall dort,
+ * wo sie bereits heute verwendet wird - nicht nur den neuen Chat-Endpunkt.
+ *
+ * Bewusst KEINE Änderung dieser Funktion im Rahmen dieser Phase: eine projektweite Änderung der
+ * IP-Ermittlung würde Login, Registrierung und Upload mitbetreffen und hätte vor einer Umsetzung
+ * eine eigene Prüfung dieser Auswirkungen verdient - das ist nicht Teil der hier erteilten
+ * Freigabe. Die sicherste Lösung INNERHALB der bestehenden Infrastruktur, ohne diese Funktion
+ * anzufassen: IP-Limits auch weiterhin nur als EINE von mehreren Schutzebenen behandeln, nie als
+ * alleinigen Schutz. Für den anonymen Chat ist das bereits so umgesetzt - die serverseitige,
+ * atomare Nachrichten-/Sitzungssperre (siehe src/lib/project-chat/session-store.ts) wirkt
+ * unabhängig von der IP-Erkennung und bleibt auch bei einer theoretisch umgangenen IP-Zuordnung
+ * wirksam.
+ */
 export function getClientIp(req: NextRequest): string {
   const forwarded = req.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0]!.trim()
