@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   CheckCircle,
   ShieldCheck,
@@ -14,6 +15,7 @@ import { getCurrentUser } from '@/lib/current-user'
 import TrackedCtaLink from '@/components/seo/TrackedCtaLink'
 import SiteFooter from '@/components/layout/SiteFooter'
 import HomeHeader from './HomeHeader'
+import HeroSearch from './HeroSearch'
 
 const STEPS = [
   {
@@ -64,54 +66,47 @@ export default async function HomePage() {
       <HomeHeader loggedIn={!!user} />
 
       {/* Hero */}
-      <section className="bg-white py-16 md:py-24 border-b border-line">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
-          <div>
+      <section className="relative overflow-hidden">
+        <Image
+          src="/fotos/bau-07.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[50%_30%]"
+        />
+        {/* Navy-Verlauf über dem Foto, ausschließlich zur Lesbarkeit des weißen Texts –
+            Foto bleibt erkennbar, kein reiner Flächenfüller. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/85 to-navy/60" />
+
+        <div className="relative max-w-6xl mx-auto px-6 py-20 md:py-28">
+          <div className="max-w-2xl">
             <div className="text-orange font-bold text-xs uppercase tracking-widest mb-4">
               Die Plattform für Bau &amp; Handwerk
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6 max-w-xl text-navy">
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6 text-white">
               Die richtige Verbindung für jedes Bauprojekt.
             </h1>
-            <p className="text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+            <p className="text-lg text-slate-200 leading-relaxed mb-10">
               Finden Sie passende Bauaufträge und qualifizierte Baupartner. BAUVERSUS verbindet
               Auftraggeber und Bauunternehmen auf einer Plattform.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+
+            <HeroSearch gewerke={gewerke.map((g) => ({ slug: g.slug, name: g.name }))} />
+
+            <div className="flex flex-col sm:flex-row gap-4 mt-6">
               <Link
                 href="/handwerker"
-                className="bg-navy hover:bg-navy-hover text-white font-semibold py-3.5 px-7 rounded-lg text-center transition"
+                className="bg-white hover:bg-slate-100 text-navy font-semibold py-3 px-6 rounded-lg text-center transition"
               >
                 Für Auftraggeber: Handwerker finden
               </Link>
               <Link
                 href="/nachunternehmer"
-                className="border border-line hover:border-navy/40 text-navy font-semibold py-3.5 px-7 rounded-lg text-center transition bg-white"
+                className="border border-white/40 hover:border-white text-white font-semibold py-3 px-6 rounded-lg text-center transition"
               >
                 Für Bauunternehmen: Nachunternehmer finden
               </Link>
-            </div>
-          </div>
-
-          <div className="bg-white border border-line rounded-xl p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <FileText size={18} className="text-navy" />
-              <h3 className="font-bold text-sm uppercase tracking-wide text-slate-500">Beispiel-Leistungsverzeichnis</h3>
-            </div>
-            <div className="border border-line rounded-lg p-3.5 mb-3 bg-surface">
-              <strong className="block text-sm text-navy mb-0.5">Projekt</strong>
-              <span className="text-sm text-slate-600">120 m² Wohnung komplett renovieren</span>
-            </div>
-            <div className="border border-line rounded-lg p-3.5 mb-3 bg-surface">
-              <strong className="block text-sm text-navy mb-0.5">Ort</strong>
-              <span className="text-sm text-slate-600">Berlin · 120 m² · Start flexibel</span>
-            </div>
-            <div className="border border-line rounded-lg p-4 mt-4">
-              <div className="font-bold text-base text-navy mb-1">Intelligentes Matching</div>
-              <div className="text-sm text-slate-500 leading-relaxed">
-                Passende geprüfte Fachbetriebe werden anhand von Qualifikation, Erfahrung, Entfernung, Kapazität und
-                Preisniveau ermittelt.
-              </div>
             </div>
           </div>
         </div>
